@@ -36,6 +36,21 @@ foreach ($countries as $country) {
     }
     uksort($output[$countryCode], 'strnatcmp');
 }
+// The upstream ISO 3166-2 data (sokil/php-isocodes) omits the US Armed Forces
+// subdivisions, so add them explicitly (see issue #14).
+$armedForces = [
+    'AA' => 'Armed Forces of the Americas',
+    'AE' => 'Armed Forces of Europe',
+    'AP' => 'Armed Forces of the Pacific',
+];
+foreach ($armedForces as $code => $name) {
+    if (!isset($output['US'][$code])) {
+        $output['US'][$code] = $name;
+    }
+}
+if (isset($output['US'])) {
+    uksort($output['US'], 'strnatcmp');
+}
 /**
  * ensure all Symfony alpha codes exist
  * @link https://github.com/trickeyone/intl-subdivision/commit/573dec4a646dfccf40beafcd5d37a6c2382c7ccc

@@ -5304,8 +5304,11 @@ return [
       95 => 'Palmyra Atoll',
     ],
     'US' => [
+      'AA' => 'Armed Forces of the Americas',
+      'AE' => 'Armed Forces of Europe',
       'AK' => 'Alaska',
       'AL' => 'Alabama',
+      'AP' => 'Armed Forces of the Pacific',
       'AR' => 'Arkansas',
       'AS' => 'American Samoa',
       'AZ' => 'Arizona',
