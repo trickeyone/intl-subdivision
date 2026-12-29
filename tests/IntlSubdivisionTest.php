@@ -34,6 +34,15 @@ class IntlSubdivisionTest extends TestCase
         self::assertArrayHasKey('TX', $result);
     }
 
+    public function testUsArmedForcesSubdivisionsArePresent()
+    {
+        $result = IntlSubdivision::getStatesAndProvincesForCountry('US');
+
+        self::assertSame('Armed Forces of the Americas', $result['AA']);
+        self::assertSame('Armed Forces of Europe', $result['AE']);
+        self::assertSame('Armed Forces of the Pacific', $result['AP']);
+    }
+
     public function testGetStatesAndProvincesForCountryThrowsMissingResourceException()
     {
         $badCountry = '0Z';
@@ -97,6 +106,14 @@ class IntlSubdivisionTest extends TestCase
                         },
                         []
                     );
+                    // Mirror bin/build: upstream sokil data omits US Armed Forces.
+                    if ('US' === $countryCode) {
+                        $subdivisions += [
+                            'AA' => 'Armed Forces of the Americas',
+                            'AE' => 'Armed Forces of Europe',
+                            'AP' => 'Armed Forces of the Pacific',
+                        ];
+                    }
                     uksort($subdivisions, 'strnatcmp');
                     $countries[] = [
                         $countryCode,
